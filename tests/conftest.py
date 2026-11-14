@@ -31,7 +31,7 @@ async def get_test_session():
     session = async_session(bind=connection)
     yield session
     await session.close()
-    await transaction.commit()
+    await transaction.rollback()
     await connection.close()
 
 @pytest.fixture(autouse=True)
@@ -47,3 +47,10 @@ async def override_db_dependency(get_test_session):
 async def client():
     async with AsyncClient(transport=ASGITransport(app=app), base_url='http://test') as test_client:
         yield test_client
+
+@pytest.fixture
+async def token(client):
+    register_info = {'username': 'test_user', 'password': 'test_password'}
+    await client.post('/register', json=register_info)
+    response = await client.post('/login', json=register_info)
+    return response.json()['token']

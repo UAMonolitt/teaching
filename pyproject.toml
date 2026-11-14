@@ -1,6 +1,6 @@
 [tool.pytest.ini_options]
 addopts="-v --strict-markers"
 testpaths=["tests"]
-markers=["smoke: дымовые тесты"]
+markers=["smoke: дымовые тесты", "integration: интеграционные тесты", "end_to_end: e2e тесты"]
 asyncio_mode="auto"
 asyncio_default_test_loop_scope="function"

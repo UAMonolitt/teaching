@@ -4,7 +4,7 @@ from src.security import settings
 from fastapi.security import OAuth2PasswordBearer
 from typing import Annotated
 from datetime import datetime, UTC, timedelta
-from selenium.webdriver.chrome.webdriver import WebDriver
+from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from src.schemas import SNewScreenshot
 from sqlalchemy import select
@@ -52,10 +52,19 @@ def hash_pass(password: str) -> str:
     return bcrypt.hashpw(password=password.encode('utf-8'), salt=salt).decode('utf-8')
 
 def _save_screenshot(user: User, screenshot_info: SNewScreenshot) -> bool:
-    screenshot_url = f'pictures/user_id_{user.id}-{screenshot_info.screenshot_name}-#{len(user.screenshots)}.png'
+    screenshot_url = f'screenshots/user_id_{user.id}-{screenshot_info.screenshot_name}-#{len(user.screenshots)}.png'
     options = Options()
     options.add_argument('--headless=new')
-    driver=WebDriver(options=options)
+    options.add_argument('--disable-dev-shm-usage') #говорит браузеру "не использовать специальную оперативную память, а сохранять файлы во временную папку"
+    options.add_argument("--disable-extensions") #отключает все расширения что освобождает память и исключает риск всплывающих окон
+    if settings.SELENIUM_URL:
+        options.add_argument("--disable-gpu") #отключает использование графического процессора GPU которого в контейнере и так нету
+        driver = webdriver.Remote(
+            command_executor=settings.SELENIUM_URL, #говорим подключатся к драйверу в контейнере докера
+            options=options
+        )
+    else:
+        driver=webdriver.Chrome(options=options) #запускаем обычный драйвер если SELENIUM_URL не указан (запуск с ПК)
     try:
         driver.get(screenshot_info.url)
         driver.fullscreen_window()
@@ -66,8 +75,12 @@ def _save_screenshot(user: User, screenshot_info: SNewScreenshot) -> bool:
         except:
             driver.close()
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='No website with such url')
-    driver.save_screenshot(screenshot_url)
-    driver.close()
+    finally:
+        try:
+            driver.save_screenshot(screenshot_url)
+        except:
+            pass
+        driver.quit()
     return screenshot_url
 
 async def save_screenshot(user: User, screenshot_info: SNewScreenshot) -> bool:
