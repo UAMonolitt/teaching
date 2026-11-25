@@ -1,0 +1,370 @@
+header{
+    display: flex;
+    padding: 10px;
+    height: 100px;
+    align-items: center;
+}
+
+#avatar {
+    border-radius: 100%;
+    border-style: solid;
+    border-width: 1px;
+    border-color: black;
+}
+
+#username {
+    color: #000000;
+    margin-left: 20px;
+}
+
+#underheader {
+    color: #000000;
+    width: 100%;
+    border: 1px dashed #000000;
+}
+
+.screenshot {
+    width: 100%;
+    height: 90%;
+    border-bottom: 2px solid #000000;
+    margin-bottom: 2px;
+}
+
+.screenshot-div {
+    position: relative;
+    border: 2px solid #000000;
+    padding-bottom: 5px;
+    height: 100%;
+    width: 100%;
+}
+
+#screenshots {
+    display: grid;
+    grid-template-columns: repeat(3, 30%);
+    grid-template-rows: repeat(2, 47%);
+    justify-content: center;
+    column-gap: 3%;
+    row-gap: 4%;
+    padding-top: 1%;
+    width: 100%;
+    height: 100%;
+}
+
+.screenshot-name {
+    font-size: 20px;
+    text-align: center;
+    margin-left: auto;
+    margin-top: auto;
+}
+
+.delete-screenshot {
+    margin-left: auto;
+    border: none;
+    margin-right: 10px;
+    margin-bottom: 2%;
+    width: 24px;
+    height: 24px;
+    background-image: url("../icons/red-trash-can-icon.png");
+    background-color: #00000000;
+    z-index: 0;
+}
+
+.delete-screenshot::before {
+    position: absolute;
+    right: 2%;
+    bottom: 2%;
+    width: 24px;
+    height: 24px;
+    content:"";
+    background-color: #ffffff40;
+    display: none;
+}
+
+.delete-screenshot:hover {
+    border:none;
+}
+
+.delete-screenshot:hover::before{
+    display: inline-block;
+}
+
+.bottom-screenshot-div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    height: 10%;
+    width: 100%;
+}
+
+#delete-screenshot-div {
+    background-color: #0000003f;
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    align-items: center;
+    justify-content: center;
+    z-index: 9;
+}
+
+#delete-screenshot-main {
+    position: relative;
+    width: 75%;
+    height: 75%;
+    border: 2px solid #000000;
+    background-color: #ffffffff;
+    border-radius: 5%;
+}
+
+body {
+    overflow-x: clip;
+    padding:0;
+    margin: 0;
+    bottom:0;
+    width: 100%;
+    height: 100%;
+}
+
+main {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+#delete-screenshot-header {
+    margin-left: calc(3% + 32px);
+    font-size: x-large;
+    max-width: 100%;
+    text-align: center;
+}
+
+#delete-screenshot-description {
+    font-size: auto;
+    text-align: center;
+}
+
+.delete-div-buttons {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    position: absolute;
+    font-size: 200%;
+    width: 35%;
+    height: 20%;
+    border-radius: 15%;
+    border: 2px solid #000000;
+}
+
+#cancel-deletion {
+    left: 2%;
+    bottom: 4%;
+    background-color: #ffffff;
+    color: #000000;
+    z-index: 0;
+    overflow: hidden;
+    transition: color 0.3s ease 100ms;
+}
+
+#cancel-deletion::before{
+    position:absolute;
+    top: 3%;
+    left: 35%;
+    content: "";
+    z-index: -1;
+    height: 100%;
+    width: 30%;
+    scale: 1%;
+    background-color: #000000;
+    transition: transform 0.3s ease-out 0ms;
+    border-radius: 100%;
+}
+
+#cancel-deletion:hover::before {
+    transform: scale(400);
+    transition: transform 0.3s ease-in 0ms;
+}
+
+#cancel-deletion:hover{
+    color: #ffffff;
+}
+
+#confirm-deletion {
+    padding-top: 1.5%;
+    right: 2%;
+    bottom: 4%;
+    background-color: #ffffff;
+    color: #000;
+    overflow: hidden;
+    transition: color 0.3ms ease 0ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#close-button {
+    background: #ffffff00;
+    background-image: url("../icons/cross-button-icon.png");
+    width: 32px;
+    height: 32px;
+    border: none;
+    position: absolute;
+    left: 2%;
+    top: 4%;
+}
+
+@keyframes deleteScreenshotIconAnim {
+    33% {
+        transform: rotate(150deg);
+    }
+    66% {
+        transform: rotate(150deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes deleteScreenshotImageAnim {
+    0% {
+        left: 32%;
+        bottom: 0%;
+    }
+    25% {
+        left: 32%;
+        bottom: 0%;
+        transform: scale(5%);
+    }
+    50% {
+        left: 65%;
+        bottom: -39%;
+        transform: scale(5%) rotate(55deg);
+    }
+    75% {
+        left: 63%;
+        bottom: -39%;
+        transform: scale(5%) rotate(-45deg);
+    }
+    100% {
+        left: 63%;
+        bottom: -47%;
+        transform: scale(5%) rotate(-45deg);
+    }
+}
+
+#screenshot-to-delete {
+    position: relative;
+    border: 2px solid #000000;
+    width: 36%;
+    height: 52%;
+    left: 32%;
+    bottom: 0%;
+    z-index: 4;
+    animation: deleteScreenshotImageAnim 2s ease-in 0ms 1 forwards paused;  
+}
+
+/* width: 36%;
+height: 52%;
+left: 32%;
+right: 32%;
+bottom: auto;
+animation: deleteScreenshotImageAnim 10s ease 0ms 1 forwards;*/
+
+#confirm-deletion-icon-top {
+    filter: drop-shadow(1px 1px 0px #000000) drop-shadow(-1px -1px 0px #000);
+    transform-origin: right bottom;
+    transform: rotate(0deg);
+    transition: transform 0.7s ease 0ms;
+}
+
+#confirm-deletion:not(:disabled):hover #confirm-deletion-icon-top{
+    transform: rotate(150deg);
+    z-index: 5;
+}
+
+#confirm-deletion-icon-bottom{
+    filter: drop-shadow(1px 1px 0px #000000) drop-shadow(-1px -1px 0px #000);
+    z-index: 5;
+}
+
+#messages {
+    position: fixed;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    row-gap: 5%;
+    width: 35%;
+    height: 10%;
+    left: 1%;
+    bottom: 1%;
+    align-content: end;
+}
+
+.message{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    left: 1%;
+    bottom: 1%;
+    width: 100%;
+    height: 100%;
+    border-radius: 10%;
+    border: 1px solid #000000;
+    overflow: clip;
+}
+
+.timebar-div-bg {
+    position: relative;
+    width: 110%;
+    height: 5%;
+    left: 0%;
+    background-color: #ffffff;
+    margin-bottom: 0;
+    margin-top: auto;
+    border-top: 1px solid #000000;
+    padding: 0;
+    overflow: clip;
+}
+
+.timebar-div{
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    content: "";
+    background-color: #000;
+    z-index: 999;
+    width: 10%;
+    height: 100%;
+}
+
+.info-text {
+    font-size: small;
+    margin: 0;
+}
+
+.message-text {
+    font-size: medium;
+    margin-top: 1.5%;
+    margin-bottom: 2%;
+}
+#new-screenshot-icon {
+    position: absolute;
+    right: 2%;
+    top: 5%;
+    width: 54px;
+    height: 54px;
+    background-color: #3333ff;
+    border-radius: 5px;
+}

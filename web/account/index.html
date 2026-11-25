@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account</title>
+    <link rel="stylesheet" href="account.css">
+</head>
+<body>
+    <script src="account.js" defer></script>
+<header>
+    <img id="avatar" width="100px" height="100px" src="../icons/cool-image.jpeg">
+    <h1 id="username">Username</h1>
+    <a href="/new-screenshot/" id="new-screenshot-link"><img src="../icons/plus-white-icon.png" id="new-screenshot-icon"></a>
+</header>
+<hr id="underheader">
+<main id="main">
+    <div id="screenshots">
+        <template id="template-screenshot">
+            <div class="screenshot-div">
+                <img src="../../screenshots/user_id_1-new_screenshot-N0.png" class="screenshot" >
+                <div class="bottom-screenshot-div">
+                    <p class="screenshot-name">Screenshot #1</p>
+                    <button class="delete-screenshot"></button>
+                </div>
+            </div>
+        </template>
+    </div>
+    <div id="delete-screenshot-div">
+        <div id="delete-screenshot-main">
+            <button id="close-button"></button>
+            <h1 id="delete-screenshot-header">Are you sure you want to delete screenshot "screenshot-name"?</h1>
+            <p id="delete-screenshot-description">You can restore your deleted screenshots from your trash withing 30 days.</p>
+            <img id="screenshot-to-delete" alt="Screenshot that will be deleted">
+            <button id="cancel-deletion" class="delete-div-buttons">CANCEL</button>
+            <button id="confirm-deletion" class="delete-div-buttons">
+                <img id="confirm-deletion-icon-top" src="../icons/red-trash-can-icon-top.png">
+                <img id="confirm-deletion-icon-bottom" src="../icons/red-trash-can-icon-bottom.png">
+            </button>
+            </div>
+        </div>
+    </div>
+    <div id="messages">
+        <template id="message">
+            <button id="messageN" class="message">
+                <p id="message-text" class="message-text">Message1</p>
+                <p class="info-text">You can close this message by clicking on it</p>
+                <div id="timebar-div-bg" class="timebar-div-bg">
+                    <div id="timebar-div" class="timebar-div">
+                    </div>
+                </div>
+            </button>
+            </template>
+    </div>
+</main>
+</body>
+</html>

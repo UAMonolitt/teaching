@@ -1,13 +1,22 @@
 from fastapi import APIRouter, HTTPException, status
+from fastapi.staticfiles import StaticFiles
 from src.security import settings
-from src.functions import Session, CurrentUser, get_jwt, hash_pass
+from src.functions import Session, CurrentUser, get_jwt, hash_pass, check_jwt, OAuth2Bearer
 from sqlalchemy import select, not_
 from sqlalchemy.orm import selectinload
-from src.models import User, Screenshot
+from src.models import User
 from src.schemas import SRegister, SLogin, SNewPassword, SAccountSettings, SDeleteAccount
-import bcrypt
+import bcrypt, jwt
 
-router = APIRouter()
+router = APIRouter(prefix="/api")
+
+@router.get("/check-token")
+async def check_token(token: OAuth2Bearer):
+    try:
+        await check_jwt(token)
+    except jwt.exceptions.PyJWTError:
+        return {"msg": "Invalid token!"}    
+    return {"msg": "Valid token."}
 
 @router.post('/test_token')
 async def test_token(user_info: CurrentUser):
@@ -15,7 +24,7 @@ async def test_token(user_info: CurrentUser):
     return user_info
 
 @router.post('/register')
-async def register(register_schema: SRegister, session: Session):
+async def register(register_schema: SRegister, session: Session) -> dict:
     user_unfetched = await session.execute(select(User).where(User.username==register_schema.username))
     user = user_unfetched.scalar_one_or_none()
     if user:
@@ -25,7 +34,8 @@ async def register(register_schema: SRegister, session: Session):
     session.add(new_user)
     await session.commit()
     await session.refresh(new_user)
-    return new_user
+    print(new_user.to_dict_no_screenshots())
+    return new_user.to_dict_no_screenshots()
 
 @router.post('/login')
 async def login(login_schema: SLogin, session: Session):
@@ -39,9 +49,8 @@ async def login(login_schema: SLogin, session: Session):
     raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Wrong username or password.')
 
 @router.get('/account')
-async def get_account(session: Session): #user: CurrentUser
-    user_id = 1
-    user_unfetched = await session.execute(select(User).where(User.id == user_id, not_(User.is_deleted)).options(selectinload(User.screenshots)))
+async def get_account(session: Session, user: CurrentUser): #user: CurrentUser
+    user_unfetched = await session.execute(select(User).where(User.id == user.id).options(selectinload(User.screenshots)))
     user = user_unfetched.scalars().first()
     return {'user': user.to_dict()}
 

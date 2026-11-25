@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Screenshot</title>
+    <link rel="stylesheet" href="new_screenshot.css">
+</head>
+<body>
+    <script src="new_screenshot.js" defer></script>
+    <header>
+    <a id="link-back" href="/account"><img id="icon-back" src="../icons/black-back-arrow.png"></a>
+    </header>
+    <main>
+        <form id="new-screenshot-form">
+            <h1 id="new-screenshot-header">New screenshot</h1>
+            <hr id="horizontal-line">
+            <label for="screenshot-name-input" id="screenshot-name-label" class="label">New screenshot name:</label>
+            <input type="text" name="screenshot-name" placeholder="My new screenshot" id="screenshot-name-input" class="input" minlength="2" maxlength="50" required>
+            <label for="screenshot-url-input" class="label" id="screenshot-url-label">URL</label>
+            <input type="url" name="url-input" id="screenshot-url-input" placeholder="https://www.google.com" class="input" autocomplete="url" maxlength="128" required>
+            <div class="privacy-policy">
+                <input type="checkbox" id="privacy-policy-checkbox" required>
+                <label id="privacy-policy-text" for="privacy-policy-checkbox">Agree to our Privacy Policy</label>
+            </div>
+            <button id="new-screenshot-button" type="submit">Save new screenshot</button>
+        </form>
+        <div id="new-screenshot-div">
+            <button id="close-new-screenshot-div"></button>
+            <h1 id="new-screenshot-name">New screenshot "screenshot name"</h1>
+            <hr id="new-screenshot-div-hr">
+            <img alt="New screenshot image" id="new-screenshot-img">
+            <button id="ok-new-screenshot-div">OK</button>
+        </div>
+        <div id="messages">
+            <template id="message">
+                <button id="messageN" class="message">
+                    <p id="message-text" class="message-text">Message1</p>
+                    <p class="info-text">You can close this message by clicking on it</p>
+                    <div id="timebar-div-bg" class="timebar-div-bg">
+                        <div id="timebar-div" class="timebar-div">
+                        </div>
+                    </div>
+                </button>
+            </template>
+        </div>
+    </main>
+</body>
+</html>

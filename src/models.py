@@ -17,6 +17,10 @@ class User(Base):
 
     def to_dict(self) -> dict[str, any]:
         return {'id': self.id, 'username': self.username, 'screenshots': self.screenshots, 'join_date': self.join_date}
+
+    def to_dict_no_screenshots(self) -> dict[str, any]:
+        return {'id': self.id, 'username': self.username, 'join_date': self.join_date}
+                
 class Screenshot(Base):
     __tablename__ = 'screenshots'
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -32,8 +36,3 @@ class Screenshot(Base):
     def to_dict(self) -> dict[str, any]:
         return {'screenshot_id': {self.id}, 'screenshot_name': {self.name}, 'screenshot_date': {self.date},
                 'image_url': {self.image_url}, 'website_url': {self.website_url}}
-
-class some_test_class(Base):
-    __tablename__ = 'test_table'
-    id: Mapped[int] = mapped_column(primary_key=True)
-    username: Mapped[str] = mapped_column(String(50))

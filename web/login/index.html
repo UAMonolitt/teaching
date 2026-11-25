@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="login.css">
+  </head>
+  <body>
+    <script src="login.js" defer></script>
+    <header id="top-menu">
+        <h1 class="top-menu-header">Menu</h1>
+        <ul class="top-menu-list">
+          <li class="top-menu-list-item">
+            <a href="https://www.google.com" class="top-menu-link">Link1</a>
+          </li>
+          <li class="top-menu-list-item">
+            <a href="https://www.stepik.org" class="top-menu-link">Link2</a>
+        </ul>
+      </div>
+    </header>
+    <main>
+      <form id="login-screen">
+        <h1 id="login-header" class="form-header">Log in</h1>
+        <hr>
+        <input id="login-email-input" class="email-input" id="email" placeholder="Enter your email" required>
+        <input id="login-password-input" class="password-input" type="password" placeholder="Enter your password" required>
+        <a href="" id="reset-password-link">Forgot your password?</a>
+        <button id="login-button" class="form-button" type="submit">Log in</button>
+        <p class="or-text">OR</p>
+        <button id="sign-up-screen-button" class="change-form-button" type="button">Create an account</button>
+      </form>
+      <form id="register-screen" class="hided">
+        <h1 id="register-header" class="form-header">Create an account</h1>
+        <hr>
+        <input id="register-email-input" class="email-input" type="text" placeholder="Enter your email" minlength="3" maxlength="64" required>
+        <input id="register-password-input" class="password-input" type="password" placeholder="Enter your password" minlength="8" maxlength="128" required>
+        <button id="register-button" class="form-button" type="submit">Create an account</button>
+        <p class="or-text">OR</p>
+        <button id="login-screen-button" class="change-form-button" type="button">Log in</button>
+      </form>
+      <div id="messages">
+        <template id="message">
+            <button id="messageN" class="message">
+                <p id="message-text" class="message-text">Message1</p>
+                <p class="info-text">You can close this message by clicking on it</p>
+                <div id="timebar-div-bg" class="timebar-div-bg">
+                    <div id="timebar-div" class="timebar-div">
+                    </div>
+                </div>
+            </button>
+          </template>
+        </div>
+    </main>
+  </body>
+</html>

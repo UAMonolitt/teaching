@@ -28,12 +28,12 @@ async def check_jwt(token: str) -> dict:
 async def get_user(token: OAuth2Bearer, session: Session) -> dict:
     payload = await check_jwt(token)
     if not payload:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='wrong token', headers={'WWW-Authenticate': 'bearer'})
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='Wrong token!', headers={'WWW-Authenticate': 'bearer'})
     user_unfetched = await session.execute(select(User).where(User.id==int(payload['sub'])).options(selectinload(User.screenshots)))
     user = user_unfetched.scalar_one_or_none()
-    if user:
+    if not user:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='Wrong token!', headers={'WWW-Authenticate': 'bearer'})
-    return payload
+    return user
 
 CurrentUser = Annotated[dict, Depends(get_user)]
 
@@ -52,7 +52,7 @@ def hash_pass(password: str) -> str:
     return bcrypt.hashpw(password=password.encode('utf-8'), salt=salt).decode('utf-8')
 
 def _save_screenshot(user: User, screenshot_info: SNewScreenshot) -> bool:
-    screenshot_url = f'screenshots/user_id_{user.id}-{screenshot_info.screenshot_name}-#{len(user.screenshots)}.png'
+    screenshot_url = f'screenshots/user_id_{user.id}-{screenshot_info.screenshot_name}-N{len(user.screenshots)}.png'
     options = Options()
     options.add_argument('--headless=new')
     options.add_argument('--disable-dev-shm-usage') #говорит браузеру "не использовать специальную оперативную память, а сохранять файлы во временную папку"
