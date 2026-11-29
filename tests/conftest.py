@@ -45,7 +45,7 @@ async def override_db_dependency(get_test_session):
 
 @pytest.fixture(scope='session')
 async def client():
-    async with AsyncClient(transport=ASGITransport(app=app), base_url='http://test') as test_client:
+    async with AsyncClient(transport=ASGITransport(app=app), base_url='http://test/api') as test_client:
         yield test_client
 
 @pytest.fixture
