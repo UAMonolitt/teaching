@@ -30,12 +30,13 @@ app.include_router(user_router)
 app.include_router(screenshots_router)
 
 
-SCRENSHOTS_DIR = Path("screenshots")
-SCRENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+BASE_PATH = Path(__file__).resolve().parent.parent
+SCREENSHOTS_DIR = BASE_PATH / "screenshots"
+SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
 
 WEB_DIR = Path("web")
 
-app.mount("/screenshots", StaticFiles(directory=SCRENSHOTS_DIR), name="screenshots")
+app.mount("/screenshots", StaticFiles(directory=SCREENSHOTS_DIR), name="screenshots")
 app.mount("/", StaticFiles(directory=WEB_DIR, html=True), "web")
 
 

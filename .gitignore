@@ -1,8 +1,8 @@
-__pycache__
-.pytest_cache
-.venv
+__pycache__/
+.pytest_cache/
+.venv/
 .env
-.fastapicloud
+.fastapicloud/
 .vscode
 .env.docker
-screenshots
+screenshots/
