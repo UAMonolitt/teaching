@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from src.schemas import SNewScreenshot, SScreenshots, SScreenshots, SEditScreenshots
-from src.functions import save_screenshot, CurrentUser
+from src.functions import save_screenshot, CurrentUser, url_handler
 from src.database import Session
 from src.models import User, Screenshot
 from sqlalchemy import select, update, not_
@@ -14,6 +14,7 @@ async def save_screenshot_endpoint(screenshot_info: SNewScreenshot, session: Ses
     user = user_unfetched.scalar_one_or_none()
     if not user:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='User not found!')
+    await url_handler(screenshot_info.url)
     screenshot_name = screenshot_info.screenshot_name
     bad_characters = "/\*?|'<>:#%&+=@\$!~^{};` " + '"'
     for i in bad_characters:

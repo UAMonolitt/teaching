@@ -100,3 +100,21 @@ async def save_screenshot(user: User, screenshot_info: SNewScreenshot) -> bool:
                 except: 
                     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='No website with such url')
     return await asyncio.to_thread(_save_screenshot, user, screenshot_info)
+
+async def url_handler(url: str) -> bool: #make better later
+    wrong_url_format_exc = HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Wrong URL format!")
+    if not (url.startswith("http://") or url.startswith("https://")):
+        raise wrong_url_format_exc
+    if "localhost" in url:
+        raise wrong_url_format_exc
+    try:
+        if int(url.strip("http://")):
+            raise wrong_url_format_exc
+    except:
+        try:
+            if int(url.strip("http://")):
+                raise wrong_url_format_exc
+        except:
+            if ("ip" in url or "leak" in url or "onion" in url):
+                raise wrong_url_format_exc
+    return True
