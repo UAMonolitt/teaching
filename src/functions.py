@@ -110,10 +110,10 @@ async def url_handler(url: str) -> bool: #make better later
     try:
         if int(url.strip("http://")):
             raise wrong_url_format_exc
-    except:
+    except ValueError:
         try:
-            if int(url.strip("http://")):
+            if int(url.strip("https://")):
                 raise wrong_url_format_exc
-        except:
+        except ValueError:
             pass
     return True
