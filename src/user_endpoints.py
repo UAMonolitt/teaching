@@ -15,13 +15,8 @@ async def check_token(token: OAuth2Bearer):
     try:
         await check_jwt(token)
     except jwt.exceptions.PyJWTError:
-        return {"msg": "Invalid token!"}    
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token!")    
     return {"msg": "Valid token."}
-
-@router.post('/test_token')
-async def test_token(user_info: CurrentUser):
-    print(user_info)
-    return user_info
 
 @router.post('/register')
 async def register(register_schema: SRegister, session: Session) -> dict:
