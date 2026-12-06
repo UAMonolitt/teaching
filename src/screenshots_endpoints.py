@@ -13,7 +13,7 @@ async def save_screenshot_endpoint(screenshot_info: SNewScreenshot, session: Ses
     user_unfetched = await session.execute(select(User).where(User.id==user.id).options(selectinload(User.screenshots)))
     user = user_unfetched.scalar_one_or_none()
     if not user:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='User not found!')
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='User not found!')
     await url_handler(screenshot_info.url)
     screenshot_name = screenshot_info.screenshot_name
     bad_characters = "/\*?|'<>:#%&+=@\$!~^{};` " + '"'
