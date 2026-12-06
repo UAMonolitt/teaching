@@ -103,7 +103,7 @@ async def save_screenshot(user: User, screenshot_info: SNewScreenshot) -> bool:
 
 async def url_handler(url: str) -> bool: #make better later
     wrong_url_format_exc = HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Wrong URL format!")
-    if not (url.startswith("http://") or url.startswith("https://")):
+    if url.startswith("file://"):
         raise wrong_url_format_exc
     if "localhost" in url:
         raise wrong_url_format_exc
