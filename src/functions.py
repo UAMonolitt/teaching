@@ -105,7 +105,7 @@ async def url_handler(url: str) -> bool: #make better later
     wrong_url_format_exc = HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Wrong URL format!")
     if url.startswith("file://"):
         raise wrong_url_format_exc
-    if "localhost" in url:
+    if (("ip" in url) or ("leak" in url) or ("onion" in url) or ("localhost" in url)):
         raise wrong_url_format_exc
     try:
         if int(url.strip("http://")):
@@ -115,6 +115,5 @@ async def url_handler(url: str) -> bool: #make better later
             if int(url.strip("http://")):
                 raise wrong_url_format_exc
         except:
-            if ("ip" in url or "leak" in url or "onion" in url):
-                raise wrong_url_format_exc
+            pass
     return True
