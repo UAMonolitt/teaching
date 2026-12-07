@@ -44,38 +44,37 @@ async def login(login_schema: SLogin, session: Session):
     raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Wrong username or password.')
 
 @router.get('/account')
-async def get_account(session: Session, user: CurrentUser): #user: CurrentUser
+async def get_account(session: Session, user: CurrentUser):
     user_unfetched = await session.execute(select(User).where(User.id == user.id).options(selectinload(User.screenshots)))
     user = user_unfetched.scalars().first()
     return {'user': user.to_dict()}
 
 @router.patch('/account/settings')
-async def account_settings(account_settings: SAccountSettings, session: Session): #user: CurrentUser
-    user_id = 1
-    user_unfetched = await session.execute(select(User).where(User.id==user_id))
-    user = user_unfetched.scalars().first()
+async def account_settings(account_settings: SAccountSettings, session: Session, user: CurrentUser):
     if not bcrypt.checkpw(account_settings.password.encode('utf-8'), user.password.encode('utf-8')):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='Wrong password!')
     if account_settings.new_username:
         user.username = account_settings.new_username
     await session.commit()
+    return {"msg": "Successfully changed settings"}
 
 
 @router.patch('/account/delete')
-async def delete_account(password_schema: SDeleteAccount, session: Session): #user: CurrentUser
-    user_id = 1
-    user_unfetched = await session.execute(select(User).where(User.id==user_id))
-    user = user_unfetched.scalars().first()
-    if bcrypt.checkpw(password_schema.password.encode('utf-8'), user.password.encode('utf-8')):
-        user.is_deleted = True
+async def delete_account(password_schema: SDeleteAccount, session: Session, user: CurrentUser): 
+    if not bcrypt.checkpw(password_schema.password.encode('utf-8'), user.password.encode('utf-8')):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Wrong password!")
+    user.is_deleted = True
     await session.commit()
     return {'msg': f'Successfully deleted account with user id {user.id}'}
 
 @router.patch('/account/change-password')
-async def change_account_password(password_schema: SNewPassword, session: Session): #user: CurrentUser
-    user_id = 1
-    user_unfetched = await session.execute(select(User).where(User.id==user_id))
-    user = user_unfetched.scalars().first()
-    if bcrypt.checkpw(password_schema.old_password.encode('utf-8'), user.password.encode('utf-8')) and password_schema.new_password == password_schema.confirm_new_password:
-        user.password = password_schema.new_password
+async def change_account_password(password_schema: SNewPassword, session: Session, user: CurrentUser):
+    new_password_encoded = password_schema.new_password.encode("utf-8")
+    if not bcrypt.checkpw(password_schema.old_password.encode('utf-8'), user.password.encode('utf-8')):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Wrong old password!")
+    if bcrypt.checkpw(new_password_encoded, user.password.encode("utf-8")):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="New password can not be the same as old password!")
+    salt = bcrypt.gensalt()
+    user.password = bcrypt.hashpw(new_password_encoded, salt).decode("utf-8")
     await session.commit()
+    return {"msg": "Successfully changed password"}
