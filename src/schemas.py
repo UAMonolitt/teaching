@@ -27,14 +27,12 @@ class SAccountSettings(BaseModel):
 class SNewPassword(BaseModel):
     old_password: str = Field(..., min_length=1, max_length=128)
     new_password: str = Field(..., min_length=8, max_length=128)
-    confirm_new_password: str = Field(..., min_length=1, max_length=128)
 
 class SDeleteAccount(BaseModel):
     password: str = Field(..., min_length=1, max_length=128)
 
-class SEditScreenshots(BaseModel):
-    class Detail(BaseModel):
-        is_deleted: bool
-        name: str
-        public: bool
-    to_change: dict[int, Detail] = Field(..., min_length=1, max_length=128)
+class SEditScreenshot(BaseModel):
+    screenshot_id: int
+    is_deleted: bool | None = None
+    name: str | None = None
+    public: bool | None = None

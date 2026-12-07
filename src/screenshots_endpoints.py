@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, status
-from src.schemas import SNewScreenshot, SScreenshots, SScreenshots, SEditScreenshots
+from src.schemas import SNewScreenshot, SScreenshots, SScreenshots, SEditScreenshot
 from src.functions import save_screenshot, CurrentUser, url_handler
 from src.database import Session
 from src.models import User, Screenshot
@@ -39,7 +39,7 @@ async def get_user_screenshots(session: Session): #user: CurrentUser
     return {'screenshots': screenshots}
 
 @router.get('/{screenshot_id}')
-async def get_user_screenshot_by_id(screenshot_id: int, session: Session): #user: CurrentUser
+async def get_user_screenshot_by_id(screenshot_id: int, session: Session, user: CurrentUser):
     user_id = 1
     unfetched_screenshot = await session.execute(select(Screenshot).where(Screenshot.id == screenshot_id, Screenshot.user_id == user_id, not_(Screenshot.is_deleted))) #Screenshot.user_id == user.id
     screenshot = unfetched_screenshot.scalar_one_or_none()
